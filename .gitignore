@@ -1,0 +1,4 @@
+# Downloaded cover art and generated print sheets stay local.
+covers/
+print/
+__pycache__/
