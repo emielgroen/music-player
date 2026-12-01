@@ -1,0 +1,74 @@
+[
+    {
+        "slug":  "black-boy",
+        "appleId":  6784796069,
+        "title":  "Black Boy (Alternative)",
+        "artist":  "Dahi",
+        "apple":  "https://music.apple.com/nl/album/black-boy-alternative/6784796069",
+        "spotify":  "https://open.spotify.com/album/6DMwCmRxKHQtbCtGcFqljG",
+        "artwork":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/c9/15/f1/c915f103-2e61-235f-a9d6-9c7a7126e073/8721555614062.png/1200x1200bb.jpg"
+    },
+    {
+        "slug":  "generic-everything",
+        "appleId":  6802692234,
+        "title":  "Generic Everything",
+        "artist":  "Chase \u0026 Status",
+        "apple":  "https://music.apple.com/nl/album/generic-everything/6802692234",
+        "spotify":  "https://open.spotify.com/album/2cu3mSocMVwnSnV9Ge69Do",
+        "artwork":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2e/ab/0c/2eab0c4f-68b1-2427-6e23-47ef81bfbbbb/1200214837747.jpg/1200x1200bb.jpg"
+    },
+    {
+        "slug":  "sunshine",
+        "appleId":  1886730527,
+        "title":  "Sunshine",
+        "artist":  "Jungle",
+        "apple":  "https://music.apple.com/nl/album/sunshine/1886730527",
+        "spotify":  "https://open.spotify.com/album/6xvFXJsIgOC70xQMwho7do",
+        "artwork":  "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/9a/8e/bb/9a8ebb8b-2363-4e2a-b52e-9786decb80a1/820200658401.jpg/1200x1200bb.jpg"
+    },
+    {
+        "slug":  "hope",
+        "appleId":  1871085677,
+        "title":  "THIS MUSIC MAY CONTAIN HOPE.",
+        "artist":  "RAYE",
+        "apple":  "https://music.apple.com/nl/album/this-music-may-contain-hope/1871085677",
+        "spotify":  "https://open.spotify.com/album/3ZN01xzenGMhWHdC5kfAe9",
+        "artwork":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/50/05/10/5005106d-bb8a-32db-1172-f18405cf4a46/820200038890.jpg/1200x1200bb.jpg"
+    },
+    {
+        "slug":  "bando-stone",
+        "appleId":  1757678472,
+        "title":  "Bando Stone and The New World",
+        "artist":  "Childish Gambino",
+        "apple":  "https://music.apple.com/nl/album/bando-stone-and-the-new-world/1757678472",
+        "spotify":  "https://open.spotify.com/album/4yUqNSK6jMi7Y6eWl03U5r",
+        "artwork":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3c/d3/37/3cd3376c-55f6-26ea-1dad-5d26b9391a45/196872224030.jpg/1200x1200bb.jpg"
+    },
+    {
+        "slug":  "a-place-between-us",
+        "appleId":  1728599761,
+        "title":  "A place between us",
+        "artist":  "Okvsho",
+        "apple":  "https://music.apple.com/nl/album/a-place-between-us/1728599761",
+        "spotify":  "https://open.spotify.com/album/1FwJM35ffEJOO1AfltAhFC",
+        "artwork":  "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/35/d2/39/35d239b3-3527-a88f-cce2-6e594b0758d8/cover.jpg/1200x1200bb.jpg"
+    },
+    {
+        "slug":  "not-waving",
+        "appleId":  1455373538,
+        "title":  "Not Waving, But Drowning",
+        "artist":  "Loyle Carner",
+        "apple":  "https://music.apple.com/nl/album/not-waving-but-drowning/1455373538",
+        "spotify":  "https://open.spotify.com/album/1kokRXXxrJzhxdMo0vsVDV",
+        "artwork":  "https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/d4/ee/4d/d4ee4dba-edc3-d2a4-e8b2-7464405afa04/19UMGIM00624.rgb.jpg/1200x1200bb.jpg"
+    },
+    {
+        "slug":  "lotus",
+        "appleId":  1794880972,
+        "title":  "Lotus",
+        "artist":  "Little Simz",
+        "apple":  "https://music.apple.com/nl/album/lotus/1794880972",
+        "spotify":  "https://open.spotify.com/album/0ofdTvYtx4LpsVjemJt71X",
+        "artwork":  "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f4/c1/a8/f4c1a8b2-68b3-f85f-1cb2-13537255183f/199066765524.jpg/1200x1200bb.jpg"
+    }
+]

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Album tiles</title>
+<style>
+  :root { color-scheme: dark; --bg: #111; --card: #1c1c1c; --text: #f2f2f2; --muted: #9a9a9a; --line: #333; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 440px; margin: 0 auto; padding: 24px 16px 40px; }
+  h1 { font-size: 20px; font-weight: 600; margin: 16px 0 2px; }
+  p { margin: 0; color: var(--muted); }
+  .cover { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; background: var(--card); display: block; }
+  .buttons { display: grid; gap: 10px; margin-top: 20px; }
+  button, a.button { font: inherit; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer;
+           padding: 14px; border-radius: 10px; border: 1px solid var(--line);
+           background: var(--card); color: var(--text); display: block; width: 100%; }
+  button.on { background: var(--text); color: var(--bg); border-color: var(--text); }
+  label { display: flex; gap: 8px; align-items: center; margin-top: 16px; color: var(--muted); font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 16px; }
+  .grid a { color: inherit; text-decoration: none; font-size: 13px; }
+  .grid span { display: block; margin-top: 6px; }
+  .grid small { color: var(--muted); }
+  .prefs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .prefs button { padding: 10px 4px; font-size: 13px; }
+  .small { font-size: 13px; margin-top: 20px; }
+  .small a { color: var(--muted); }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const SERVICES = { spotify: "Spotify", apple: "Apple Music" };
+const KEY = "album-tiles-service";
+const app = document.getElementById("app");
+const params = new URLSearchParams(location.search);
+
+// Storage can be blocked (private mode); the page still works, it just asks every time.
+const pref = {
+  get() { try { return localStorage.getItem(KEY); } catch { return null; } },
+  set(v) { try { v ? localStorage.setItem(KEY, v) : localStorage.removeItem(KEY); } catch {} },
+};
+
+const art = (a, px) => a.artwork.replace("1200x1200", `${px}x${px}`);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function albumPage(album) {
+  const saved = pref.get();
+  const forceChoice = params.has("choose");
+  if (saved && album[saved] && !forceChoice) {
+    location.replace(album[saved]);
+    // Shown only if the redirect is slow or blocked.
+    app.innerHTML = `<p>Opening in ${SERVICES[saved]}…</p>`;
+    return;
+  }
+  document.title = `${album.title} – ${album.artist}`;
+  app.innerHTML = `
+    <img class="cover" src="${esc(art(album, 600))}" alt="">
+    <h1>${esc(album.title)}</h1>
+    <p>${esc(album.artist)}</p>
+    <div class="buttons">
+      ${Object.keys(SERVICES).filter(s => album[s]).map(s =>
+        `<button data-service="${s}">Open in ${SERVICES[s]}</button>`).join("")}
+    </div>
+    <label><input type="checkbox" id="remember" checked> Remember this for every tile</label>
+    <p class="small"><a href="./">All albums and settings</a></p>`;
+  app.querySelectorAll("button[data-service]").forEach(b => b.onclick = () => {
+    if (document.getElementById("remember").checked) pref.set(b.dataset.service);
+    location.href = album[b.dataset.service];
+  });
+}
+
+function homePage(albums) {
+  const saved = pref.get();
+  const options = [["spotify", "Spotify"], ["apple", "Apple Music"], ["", "Ask each time"]];
+  app.innerHTML = `
+    <h1>Album tiles</h1>
+    <p>Tapping a tile opens the album in:</p>
+    <div class="prefs">
+      ${options.map(([v, label]) =>
+        `<button data-pref="${v}" class="${(saved || "") === v ? "on" : ""}">${label}</button>`).join("")}
+    </div>
+    <div class="grid">
+      ${albums.map(a => `
+        <a href="?a=${encodeURIComponent(a.slug)}&choose">
+          <img class="cover" src="${esc(art(a, 300))}" alt="">
+          <span>${esc(a.title)}<br><small>${esc(a.artist)}</small></span>
+        </a>`).join("")}
+    </div>`;
+  app.querySelectorAll("button[data-pref]").forEach(b => b.onclick = () => {
+    pref.set(b.dataset.pref);
+    homePage(albums);
+  });
+}
+
+fetch("albums.json")
+  .then(r => r.json())
+  .then(albums => {
+    const slug = params.get("a");
+    const album = albums.find(a => a.slug === slug);
+    if (album) albumPage(album);
+    else {
+      homePage(albums);
+      if (slug) app.insertAdjacentHTML("afterbegin", `<p>This tile isn't in the collection yet.</p>`);
+    }
+  })
+  .catch(() => { app.innerHTML = `<p>Couldn't load the album list. Check your connection and try again.</p>`; });
+</script>
+</body>
+</html>
